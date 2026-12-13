@@ -13,6 +13,7 @@ import {
   X,
   CheckCircle2,
 } from 'lucide-react';
+import InteractiveTool from './components/InteractiveTool';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -272,6 +273,8 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <InteractiveTool onBook={() => setModalOpen(true)} />
 
       {/* Contact */}
       <section id="praticien" className="py-24 px-6 bg-[#160E1A]">
