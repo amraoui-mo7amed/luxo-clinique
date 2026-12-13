@@ -13,7 +13,6 @@ import {
   X,
   CheckCircle2,
 } from 'lucide-react';
-import Scene3D from './components/Scene3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -194,8 +193,49 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 h-[420px] sm:h-[520px] lg:h-[580px]">
-            <Scene3D scrollProgress={scrollProgress} />
+          <div className="lg:col-span-6 luxo-hero">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.6 }}
+              className="rounded-[2.25rem] bg-[#19111D] border border-[#E2B49A]/25 p-8 sm:p-10 relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.24em] text-[#E2B49A]">
+                    Médecine Esthétique
+                  </span>
+                  <div className="font-display italic text-3xl text-white mt-1">
+                    Dr. Mehdi Bouyoucef
+                  </div>
+                </div>
+                <Sparkles className="w-7 h-7 text-[#E2B49A]" />
+              </div>
+
+              <div className="mt-6 space-y-3">
+                {[
+                  'HydraFacial, Peeling & Rajeunissement',
+                  'Thérapie Régénérative PRP (Visage & Cheveux)',
+                  'Contouring Corporel & Nutrition',
+                  'Luxopuncture, Acupuncture & Sommeil',
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center justify-between rounded-2xl bg-[#110B14] border border-white/10 px-4 py-3.5 text-sm text-[#F6EFEA]"
+                  >
+                    <span>{item}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E2B49A]" />
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-[#F6EFEA]/60">
+                <span>45 rue Diabaoui Hadda, Belle Vue</span>
+                <a href="tel:+213770593215" className="text-[#E2B49A] font-semibold hover:text-white">
+                  0770 59 32 15 →
+                </a>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
